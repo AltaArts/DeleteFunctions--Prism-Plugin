@@ -1127,9 +1127,20 @@ class Prism_DeleteFunctions_Functions(object):
             try:
                 #   Temp disable Media Player to allow for deletion
                 if self.menuContext == "Media":
-                    viewOrigState = self.mediaViewer.state
-                    self.mediaViewer.state = "disabled"
-                    self.mediaViewer.updatePreview()
+
+                    #   Get MediaPlayer Class Name
+                    playerClassName = self.mediaViewer.__class__.__name__
+
+                    #   Legacy Player
+                    if playerClassName == "MediaPlayer":
+                        viewOrigState = self.mediaViewer.state
+                        self.mediaViewer.state = "disabled"
+                        self.mediaViewer.updatePreview()
+
+                    #   GL Player
+                    elif playerClassName == "PreviewPlayer_GL":
+                        viewOrigState = self.mediaViewer.cacheEnabled
+                        self.mediaViewer.toggleCacheEnable(False)
 
                 origLocList = []
                 destDir, delItemName = self.ensureDirName(delItemName)
@@ -1169,10 +1180,17 @@ class Prism_DeleteFunctions_Functions(object):
                 
                 self.delFileInfoList.append(fileInfo)
 
-                #   Restore Media Player to orignal state
+                #   Restore Media Player to original state
                 if self.menuContext == "Media":
-                    self.mediaViewer.state = viewOrigState
-                    self.mediaViewer.updatePreview()
+
+                    #   Legacy Player
+                    if playerClassName == "MediaPlayer":
+                        self.mediaViewer.state = viewOrigState
+                        self.mediaViewer.updatePreview()
+
+                    #   GL Player
+                    elif playerClassName == "PreviewPlayer_GL":
+                        self.mediaViewer.toggleCacheEnable(viewOrigState)
 
                 logger.debug(f"SUCCESS: {delItemName} deleted")
 
