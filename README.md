@@ -49,7 +49,7 @@ Copy the directory named "DeleteFunctions" to a directory of your choice, or a P
 
 Prism's default plugin directories are: *{installation path}\Plugins\Apps* and *{installation Path}\Plugins\Custom*.
 
-It is suggested to have all custom plugins in a seperate folder suchs as: *{drive}\ProgramData\Prism2\plugins\CustomPlugins*
+It is suggested to have all custom plugins in a seperate folder suchs as: *{drive}\ProgramData\Prism Pipeline\plugins\CustomPlugins*
 
 You can add the additional plugin search paths in Prism2 settings.  Go to Settings->Plugins and click the gear icon.  This opens a dialogue and you may add additional search paths at the bottom.
 
